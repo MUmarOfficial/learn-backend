@@ -1,0 +1,17 @@
+{
+  "name": "learn-backend",
+  "version": "1.0.0",
+  "description": "For understanding concept of backend",
+  "license": "ISC",
+  "author": "Muhammad-Umar",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon ./src/app.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.4.1"
+  }
+}
