@@ -2,9 +2,18 @@ import express from "express";
 import "dotenv/config";
 import { blogPost } from "../fakeData/placeholder.js";
 import connectDB from "./config/db-connection.js";
+import router from "./routes/routes.js";
+import cors from "cors";
+import bodyParser from "body-parser";
 
 const app = express();
 const port = 3000;
+
+app.use(cors());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.json());
+
+app.use("/api", router);
 
 app.get("/", (req, resp) => {
   resp.send("Hello World!");

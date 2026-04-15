@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { model, Schema } from "mongoose";
 
 const UserSchema = new Schema({
   firstName: {
@@ -14,7 +14,6 @@ const UserSchema = new Schema({
     required: true,
     unique: true,
     lowercase: true,
-
   },
   password: {
     type: String,
@@ -28,6 +27,14 @@ const UserSchema = new Schema({
     type: Date,
     default: Date.now,
   },
+  blogs: [
+    {
+      type: Schema.Types.ObjectId,
+      ref: "blogs",
+    },
+  ],
 });
 
-const UserModel = 
+const UserModel = model("users", UserSchema);
+
+export default UserModel;
